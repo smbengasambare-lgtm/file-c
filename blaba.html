@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+/head>
+
+<h2>Area Riservata</h2><!-- Libreria MD5 per criptare le password -->
+<script src="https://cdn.jsdelivr.net/npm/blueimp-md5"></script>
+
+<form id="login">
+  <input id="user" placeholder="Nome utente" required><br>
+  <input id="pass" type="password" placeholder="Password" required><br>
+  <button>Accedi</button>
+</form>
+
+<p id="msg"></p>
+
+<script>
+const utenti = [
+  {nome:"admin",  pass:md5("admin123"), ruolo:"Amministratore"},
+  {nome:"mario",  pass:md5("ciao123"),  ruolo:"Utente"},
+  {nome:"giulia", pass:md5("pass456"),  ruolo:"Utente"}
+];
+
+login.onsubmit = e => {
+  e.preventDefault();
+  let u = utenti.find(x => x.nome == user.value && x.pass == md5(pass.value));
+  msg.style.color = u ? "green" : "red";
+  msg.textContent = u ? `Benvenuto ${u.nome}! (${u.ruolo})` : "Credenziali errate.";
+};
+</script>
+</body>
+</html>
